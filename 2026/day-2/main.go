@@ -5,21 +5,24 @@ import (
 	"fmt"
 	"log"
 	"os"
-)
-
-type Color int
-
-const (
-	Red Color = iota
-	Orange
-	Yellow
-	Green
-	Blue
-	Violet
+	"slices"
 )
 
 func part1(input string) int {
-	return 0
+	seq := []rune("roygbv")
+	size := len(seq)
+
+	cur, result := 0, 0
+
+	for _, v := range input {
+		nxt := slices.Index(seq, v)
+		if nxt <= cur {
+			nxt += size
+		}
+		result += (nxt - cur)
+		cur = nxt % size
+	}
+	return result
 }
 
 func main() {
